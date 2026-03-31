@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>deathstare.gfx | Instagram</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafafa;
+            color: #262626;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 975px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            height: 60px;
+            max-width: 975px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 300;
+            font-family: 'Courier New', monospace;
+            color: #262626;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 268px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 36px;
+            background: #efefef;
+            border: none;
+            border-radius: 8px;
+            padding: 0 16px 0 40px;
+            font-size: 14px;
+            color: #8e8e8e;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8e8e8e;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 22px;
+        }
+
+        .header-icon {
+            color: #262626;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: #fff;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 20px;
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .profile-info h1 {
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        .profile-info .username {
+            color: #8e8e8e;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            font-weight: 600;
+        }
+
+        .stat-number {
+            font-size: 18px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #8e8e8e;
+        }
+
+        .bio {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .edit-profile-btn {
+            background: #0095f6;
+            color: #fff;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 12px;
+            margin: 30px 0;
+            padding: 20px;
+        }
+
+        .upload-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #8e8e8e;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #262626;
+            border-bottom-color: #0095f6;
+        }
+
+        .upload-form {
+            display: none;
+        }
+
+        .upload-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #262626;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #efefef;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fafafa;
+        }
+
+        .form-group input[type="file"] {
+            padding: 8px;
+        }
+
+        .upload-btn {
+            background: #0095f6;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        /* Posts Grid */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 30px;
+        }
+
+        .post {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .post:hover {
+            transform: scale(1.05);
+        }
+
+        .post img,
+        .post video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .post-overlay {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.4);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 935px;
+            max-height: 90vh;
+            position: relative;
+            display: flex;
+        }
+
+        .modal img,
+        .modal video {
+            max-width: 60%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .modal-details {
+            width: 40%;
+            background: #fff;
+            padding: 24px;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .posts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .modal-content {
+                flex-direction: column;
+                max-width: 100%;
+            }
+            
+            .modal img,
+            .modal video {
+                max-width: 100%;
+                order: -1;
+            }
+            
+            .modal-details {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <a href="#" class="logo">deathstare.gfx</a>
+                <div class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search">
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-home header-icon"></i>
+                    <i class="far fa-comment header-icon"></i>
+                    <i class="far fa-heart header-icon"></i>
+                    <i class="far fa-plus-square header-icon"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-top">
+                <img src="https://via.placeholder.com/150/8338ec/ffffff?text=DS" alt="Profile" class="profile-pic">
+                <div class="profile-info">
+                    <h1>deathstare.gfx</h1>
+                    <div class="username">@deathstaregfx</div>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number" id="posts-count">0</div>
+                            <div class="stat-label">posts</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="followers-count">1,247</div>
+                            <div class="stat-label">followers</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="following-count">356</div>
+                            <div class="stat-label">following</div>
+                        </div>
+                    </div>
+                    <div class="bio">
+                        GFX Artist | Digital Creator<br>
+                        Creating dark cyberpunk visuals<br>
+                        DM for commissions 📩
+                    </div>
+                    <button class="edit-profile-btn">Edit Profile</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <div class="upload-tabs">
+                <div class="tab active" data-tab="photo">📸 Photo</div>
+                <div class="tab" data-tab="video">🎥 Video</div>
+            </div>
+
+            <form class="upload-form active" id="photo-form">
+                <div class="form-group">
+                    <label>Caption</label>
+                    <textarea placeholder="Write a caption..." maxlength="2200" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Photo</label>
+                    <input type="file" accept="image/*" required>
+                </div>
+                <button type="submit" class="upload-btn">Share Photo</button>
+            </form>
+
+            <form class="upload-form" id="video-form">
+                <div class="form-group">
+                    <label>Caption</label>
+                    <textarea placeholder="Write a caption..." maxlength="2200" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Video</label>
+                    <input type="file" accept="video/*" required>
+                </div>
+                <button type="submit" class="upload-btn">Share Video</button>
+            </form>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="posts-grid" id="posts-grid">
+            <!-- Posts will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Post Modal -->
+    <div class="modal" id="post-modal">
+        <button class="close-modal">&times;</button>
+        <div class="modal-content">
+            <div id="modal-media"></div>
+            <div class="modal-details">
+                <div id="modal-details-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let posts = JSON.parse(localStorage.getItem('deathstarePosts')) || [];
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.upload-form').forEach(f => f.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab + '-form').classList.add('active');
+            });
+        });
+
+        // Update posts count
+        function updateStats() {
+            document.getElementById('posts-count').textContent = posts.length;
+        }
+
+        // Render posts grid
+        function renderPosts() {
+            const grid = document.getElementById('posts-grid');
+            if (posts.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #8e8e8e;">
+                        <i class="fas fa-images" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <h3>No Posts Yet</h3>
+                        <p>Share your first photo or video!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = posts.map(post => `
+                <div class="post" onclick="openModal(${post.id})">
+                    ${post.type === 'video' ? 
+                        `<video muted><source src="${post.media}" type="video/mp4"></video>` :
+                        `<img src="${post.media}" alt="${post.caption}">`
+                    }
+                    <div class="post-overlay">
+                        ${post.type === 'video' ? '🎥' : '📸'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Photo upload
+        document.getElementById('photo-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const caption = e.target.querySelector('textarea').value;
+            const file = e.target.querySelector('input[type="file"]').files[0];
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    posts.unshift({
+                        id: Date.now(),
+                        media: e.target.result,
+                        caption: caption || '',
+                        type: 'photo',
+                        likes: 0,
+                        comments: 0,
+                        date: new Date().toLocaleDateString()
+                    });
+                    localStorage.setItem('deathstarePosts', JSON.stringify(posts));
+                    updateStats();
+                    renderPosts();
+                    e.target.reset();
+                    alert('✅ Photo shared!');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Video upload
+        document.getElementById('video-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const caption = e.target.querySelector('textarea').value;
+            const file = e.target.querySelector('input[type="file"]').files[0];
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    posts.unshift({
+                        id: Date.now(),
+                        media: e.target.result,
+                        caption: caption || '',
+                        type: 'video',
+                        likes: 0,
+                        comments: 0,
+                        date: new Date().toLocaleDateString()
+                    });
+                    localStorage.setItem('deathstarePosts', JSON.stringify(posts));
+                    updateStats();
+                    renderPosts();
+                    e.target.reset();
+                    alert('✅ Video shared!');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Modal functionality
+        function openModal(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+
+            document.getElementById('modal-media').innerHTML = 
+                post.type === 'video' ?
+                `<video controls style="max-width: 100%; max-height: 70vh;"><source src="${post.media}" type="video/mp4"></video>` :
+                `<img src="${post.media}" style="max-width: 100%; max-height: 70vh;" alt="${post.caption}">`;
+
+            document.getElementById('modal-details-content').innerHTML = `
+                <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                    <img src="https://via.placeholder.com/42/8338ec/ffffff?text=DS" style="width: 42px; height: 42px; border-radius: 50%; margin-right: 12px;">
+                    <div>
+                        <strong>deathstare.gfx</strong>
+                        <span style="color: #8e8e8e; margin-left: 8px;">1h</span>
+                    </div>
+                </div>
+                ${post.caption ? `<p style="margin-bottom: 24px; font-size: 14px; line-height: 1.5;">${post.caption}</p>` : ''}
+                <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+                    <i class="far fa-heart" style="font-size: 24px; cursor: pointer;"></i>
+                    <i class="far fa-comment" style="font-size: 24px; cursor: pointer;"></i>
+                    <i class="fas fa-paper-plane" style="font-size: 24px; cursor: pointer;"></i>
+                </div>
+                <div style="font-weight: 600; margin-bottom: 8px;">${post.likes || 0} likes</div>
+            `;
+
+            document.getElementById('post-modal').classList.add('active');
+        }
+
+        // Close modal
+        document.querySelector('.close-modal').addEventListener('click', () => {
+            document.getElementById('post-modal').classList.remove('active');
+        });
+
+        document.getElementById('post-modal').addEventListener('
